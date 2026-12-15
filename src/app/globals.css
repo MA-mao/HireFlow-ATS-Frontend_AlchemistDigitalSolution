@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #152521;
+  --color-muted: #566661;
+  --color-line: #dde4e1;
+  --color-canvas: #f4f6f5;
+  --color-brand: #0d6b57;
+  --color-brand-dark: #094a3d;
+  --color-brand-soft: #e2f0eb;
+  --color-marigold: #eeae36;
+  --color-danger: #b4473a;
+  --color-surface: #ffffff;
+  --color-onlight: #152521;
+  --color-brand-ink: #094a3d;
+  --color-coral: #f2735a;
+  --color-violet: #6d55d9;
+  --color-sky: #1f74b8;
+}
+
+@layer base {
+  :root { color-scheme: light; }
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --color-ink: #e6efec;
+    --color-muted: #9fb5ae;
+    --color-line: #2b3d38;
+    --color-canvas: #0e1815;
+    --color-surface: #15231f;
+    --color-brand: #16967a;
+    --color-brand-soft: #173a32;
+    --color-danger: #ef8272;
+    --color-brand-ink: #8fe0c8;
+  }
+
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  button:not(:disabled), select, [role="button"], input[type="file"] { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+}
+
+@layer components {
+  .field {
+    @apply w-full rounded-lg border border-line bg-surface px-3 py-2.5 text-base text-ink placeholder:text-muted/60 focus:border-brand focus:outline-none focus:ring-3 focus:ring-brand/15 sm:text-sm;
+  }
+  .field[aria-invalid="true"] { @apply border-danger; }
+  .card { @apply rounded-xl border border-line bg-surface; }
+  .reveal { transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+  .reveal-hidden { opacity: 0; transform: translateY(24px); }
+}
+
+@keyframes float { 50% { transform: translateY(-10px); } }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes drift { 50% { transform: translate(40px, 30px) scale(1.15); } }
+@keyframes grow-up { from { transform: scaleY(0); } 70% { transform: scaleY(1.15); } to { transform: scaleY(1); } }
+@keyframes grow-right { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes pop { from { opacity: 0; transform: scale(0.4) translateY(30px); } 70% { opacity: 1; transform: scale(1.08); } to { opacity: 1; transform: none; } }
+@keyframes letter { from { opacity: 0; transform: translateY(30px) rotate(8deg); } to { opacity: 1; transform: none; } }
+@keyframes curtain { to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
+@keyframes slide-in { from { transform: translateX(100%); } to { transform: none; } }
+
+.animate-float { animation: float 5s ease-in-out infinite; }
+.animate-rise { animation: rise 0.25s ease-out both; }
+.animate-slide-in { animation: slide-in 0.25s ease-out both; }
+.splash { clip-path: inset(0); animation: curtain 0.6s cubic-bezier(0.7, 0, 0.2, 1) 2.6s forwards; }
+.splash-blob { animation: drift 4s ease-in-out infinite; }
+.splash-bar { transform-origin: bottom; animation: grow-up 0.6s ease-out both; }
+.splash-letter { display: inline-block; animation: letter 0.5s ease-out both; }
+.splash-pop { animation: pop 0.6s ease-out both; }
+.splash-progress { transform-origin: left; animation: grow-right 2.4s ease-in-out both; background: linear-gradient(90deg, var(--color-sky), var(--color-coral), var(--color-marigold)); }
+
+.animate-grow { transform-origin: center; animation: grow-right 0.9s ease-out both; }
+.animate-marquee { animation: marquee 28s linear infinite; }
+.animate-marquee:hover { animation-play-state: paused; }
+.enter { animation: letter 0.7s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise, .animate-slide-in, .animate-grow, .enter, .splash-bar, .splash-letter, .splash-pop, .splash-progress { animation-duration: 0.01ms; animation-delay: 0ms !important; }
+  .splash { animation: none; }
+  .splash-blob, .animate-float, .animate-marquee { animation: none; }
+  .reveal { transition: none; }
+}
